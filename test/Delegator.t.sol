@@ -30,4 +30,14 @@ contract DelegatorTest is Test {
     function test_LogicAddressIsCorrect() public view {
         assertEq(delegator.logicContract(), address(logic));
     }
+
+function test_DelegateCallPreservesOriginalSender() public {
+    address user = address(0x1234);
+
+    vm.prank(user);
+    delegator.setNumber(100);
+
+    assertEq(delegator.sender(), user);
+}
+
 }

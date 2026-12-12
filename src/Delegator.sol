@@ -1,10 +1,10 @@
 
-// SPDX-License-Identifier: MIT
+ // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 contract Delegator {
     uint256 public number;
-
+    address public sender;
     address public logicContract;
 
     constructor(address _logicContract) {
